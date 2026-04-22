@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huachipato - Buscador de Partidos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Huachipato <span>Historial</span>
+        </h1>
+    </header>
+
+    <div class="container">
+        <aside id="filters-sidebar" class="filters">
+            <div class="filters-header-mobile">
+                <h2>Filtros</h2>
+                <button id="close-filters-btn" class="close-filters-btn">✕</button>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search-input">Búsqueda (Torneo, Estadio...)</label>
+                <input type="text" id="search-input" placeholder="Ej: Sausalito, Copa Chile...">
+            </div>
+
+            <div class="filter-group">
+                <label for="opponent-select">Rival</label>
+                <select id="opponent-select">
+                    <option value="all">Todos los equipos</option>
+                    <!-- Opciones se cargarán con JS -->
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="year-select">Año / Temporada</label>
+                <select id="year-select">
+                    <option value="all">Todas las temporadas</option>
+                    <!-- Opciones se cargarán con JS -->
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="location-select">Condición</label>
+                <select id="location-select">
+                    <option value="all">Local y Visita</option>
+                    <option value="home">De Local</option>
+                    <option value="away">De Visita</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="result-select">Resultado</label>
+                <select id="result-select">
+                    <option value="all">Todos los resultados</option>
+                    <option value="win">Victorias</option>
+                    <option value="draw">Empates</option>
+                    <option value="loss">Derrotas</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="goals-select">Goles Totales (Partido)</label>
+                <select id="goals-select">
+                    <option value="all">Cualquier cantidad</option>
+                    <option value="over2">Más de 2 goles (+2.5)</option>
+                    <option value="over4">Más de 4 goles (+4.5)</option>
+                    <option value="zero">Empate sin goles (0-0)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="special-select">Filtros Especiales</label>
+                <select id="special-select">
+                    <option value="all">Ninguno</option>
+                    <option value="clean_sheet">Valla invicta (0 goles en contra)</option>
+                    <option value="goleada_favor">Goleada a favor (Dif >= 3)</option>
+                    <option value="goleada_contra">Goleada en contra (Dif >= 3)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sort-select">Ordenar por</label>
+                <select id="sort-select">
+                    <option value="date_desc">Más recientes primero</option>
+                    <option value="date_asc">Más antiguos primero</option>
+                    <option value="most_goals">Partidos con más goles</option>
+                    <option value="best_diff">Mejores victorias (Mayor diferencia)</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button id="reset-btn" class="btn btn-secondary">Limpiar Filtros</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="stats-bar">
+                <div class="stat-box total">
+                    <span class="title">Partidos</span>
+                    <span class="value" id="stat-total">0</span>
+                </div>
+                <div class="stat-box wins">
+                    <span class="title">Victorias</span>
+                    <span class="value" id="stat-wins">0</span>
+                </div>
+                <div class="stat-box draws">
+                    <span class="title">Empates</span>
+                    <span class="value" id="stat-draws">0</span>
+                </div>
+                <div class="stat-box losses">
+                    <span class="title">Derrotas</span>
+                    <span class="value" id="stat-losses">0</span>
+                </div>
+            </div>
+
+            <div id="matches-grid" class="matches-grid">
+                <!-- Tarjetas de partidos se cargarán aquí -->
+            </div>
+            
+            <div id="pagination" class="pagination">
+                <!-- Paginación -->
+            </div>
+
+            </section>
+        </main>
+    </div>
+
+    <button id="mobile-filter-toggle" class="mobile-filter-toggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        Filtros
+    </button>
+
+    <!-- Cargamos los datos primero y luego la lógica -->
+    <script src="all_matches.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
